@@ -1,0 +1,20 @@
+(() => {
+ const canvas=document.getElementById('occupancyChart');
+ let chart=null;
+ const datasets={week:{labels:['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],values:[38,48,51,52,58,70,68],average:'64 %'},month:{labels:['S1','S2','S3','S4'],values:[45,52,61,64],average:'56 %'},year:{labels:['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Août','Sep','Oct','Nov','Déc'],values:[38,42,47,49,53,58,62,65,61,68,64,70],average:'56 %'}};
+ function draw(period='week'){if(!canvas||!window.Chart)return;const d=datasets[period]||datasets.week;if(chart)chart.destroy();chart=new Chart(canvas,{type:'line',data:{labels:d.labels,datasets:[{data:d.values,borderColor:'#0875ee',backgroundColor:'rgba(8,117,238,.12)',fill:true,tension:.35,borderWidth:3,pointRadius:3,pointBackgroundColor:'#0875ee'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y+' %'}}},scales:{y:{min:0,max:100,ticks:{stepSize:20,callback:v=>v+' %'},grid:{color:'#edf1f7'}},x:{grid:{display:false}}}}});const value=document.getElementById('occupancyValue');if(value)value.textContent=d.average;}
+ draw();const period=document.getElementById('periodFilter');if(period)period.addEventListener('change',()=>draw(period.value));
+ const backdrop=document.getElementById('modalBackdrop'),title=document.getElementById('modalTitle'),text=document.getElementById('modalText');
+ function showModal(t,m){title.textContent=t;text.textContent=m;backdrop.hidden=false;document.getElementById('modalOk').focus();}
+ function closeModal(){backdrop.hidden=true;}
+ document.getElementById('modalClose')?.addEventListener('click',closeModal);document.getElementById('modalOk')?.addEventListener('click',closeModal);backdrop?.addEventListener('click',e=>{if(e.target===backdrop)closeModal();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+ document.querySelectorAll('.demo-link').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showModal(a.dataset.section,'Le module « '+a.dataset.section+' » sera développé dans une prochaine étape. Cette maquette utilise uniquement des données fictives et ne modifie pas la base SGHotel.');document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));a.classList.add('active');}));
+ document.querySelectorAll('.stat-action').forEach(b=>b.addEventListener('click',()=>showModal(b.dataset.detail,'Valeur de démonstration : '+b.dataset.value+'. Les indicateurs ne sont pas connectés aux données de production.')));
+ document.querySelectorAll('.alert-row').forEach(b=>b.addEventListener('click',()=>showModal('Détail de l’alerte',b.dataset.alert+'. Élément de démonstration à vérifier par le personnel concerné.')));
+ document.getElementById('notificationsBtn')?.addEventListener('click',()=>showModal('Notifications','3 notifications de démonstration : 4 chambres en maintenance, 2 réservations en attente et 6 chambres à nettoyer.'));
+ document.getElementById('profileBtn')?.addEventListener('click',()=>showModal('Administrateur','Profil de démonstration local. Aucun compte réel ni paramètre de production n’est modifié.'));
+ const search=document.getElementById('searchInput'),rows=[...document.querySelectorAll('#activities tbody tr')],empty=document.getElementById('noResults');
+ search?.addEventListener('input',()=>{const q=search.value.trim().toLocaleLowerCase('fr');let count=0;rows.forEach(row=>{const match=row.textContent.toLocaleLowerCase('fr').includes(q);row.hidden=!match;if(match)count++;});if(empty)empty.hidden=count!==0;});
+ document.getElementById('viewAllBtn')?.addEventListener('click',()=>{showModal('Activité récente','La table affiche les opérations fictives disponibles dans cette version S1. La consultation de toutes les opérations sera ajoutée avec le module de gestion.');});
+ const toggle=document.getElementById('menuToggle'),sidebar=document.getElementById('sidebar');toggle?.addEventListener('click',()=>{const opened=sidebar.classList.toggle('open');toggle.setAttribute('aria-expanded',String(opened));});
+})();

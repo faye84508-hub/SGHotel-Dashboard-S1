@@ -1,0 +1,54 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tableau de bord de démonstration SGHotel S1">
+<title>SGHotel | Tableau de bord</title>
+<link rel="stylesheet" href="{% static 'dashboard/css/style.css' %}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="layout">
+ <aside class="sidebar" id="sidebar">
+  <a class="brand" href="{% url 'dashboard:index' %}"><span class="brand-icon">🏨</span><span><b>SGHotel</b><small>Gestion hôtelière</small></span></a>
+  <nav aria-label="Navigation principale">
+   <a class="nav-item active" href="{% url 'dashboard:index' %}"><span>🏠</span>Tableau de bord</a>
+   <a class="nav-item demo-link" href="#reservations" data-section="Réservations"><span>🗓️</span>Réservations</a>
+   <a class="nav-item demo-link" href="#chambres" data-section="Chambres"><span>🛏️</span>Chambres</a>
+   <a class="nav-item demo-link" href="#clients" data-section="Clients"><span>👥</span>Clients</a>
+   <a class="nav-item demo-link" href="#sejours" data-section="Séjours"><span>🧳</span>Séjours</a>
+   <a class="nav-item demo-link" href="#restauration" data-section="Restauration"><span>🍽️</span>Restauration</a>
+   <a class="nav-item demo-link" href="#stock" data-section="Produits & Stock"><span>📦</span>Produits &amp; Stock</a>
+   <a class="nav-item demo-link" href="#comptabilite" data-section="Comptabilité"><span>📊</span>Comptabilité</a>
+   <a class="nav-item demo-link" href="#rapports" data-section="Rapports"><span>📈</span>Rapports</a>
+   <a class="nav-item demo-link" href="#parametres" data-section="Paramètres"><span>⚙️</span>Paramètres</a>
+  </nav>
+  <div class="sidebar-foot"><div class="avatar">👤</div><div><b>Administrateur</b><small>Gestion hôtelière</small></div></div>
+ </aside>
+ <main class="main">
+  <header class="topbar"><button id="menuToggle" class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+   <label class="search">⌕ <input id="searchInput" type="search" placeholder="Rechercher (client, réservation, chambre…)" aria-label="Rechercher dans les activités"></label>
+   <div class="top-right"><span class="demo-tag">● MODE DÉMO</span><button class="bell" id="notificationsBtn" aria-label="Voir les notifications">♧<i>3</i></button><div class="user-avatar">AD</div><button class="user-menu" id="profileBtn">Administrateur⌄</button></div>
+  </header>
+  <section class="content">
+   <div class="heading-row"><div><h1>Tableau de bord</h1><p>Bienvenue sur l’espace de gestion de SGHotel 👋</p></div><div class="date-box">▦ &nbsp; {{ today|date:"l d F Y" }}</div></div>
+   <div class="demo-notice"><b>i</b><span><strong>Maquette de démonstration :</strong> toutes les valeurs sont fictives et ne proviennent pas du site SGHotel en production.</span></div>
+   <section class="stats" aria-label="Indicateurs prioritaires">
+    {% for stat in stats %}<button class="stat-card stat-action" type="button" data-detail="{{ stat.label }}" data-value="{{ stat.value }}"><span class="stat-icon {{ stat.tone }}">{% if stat.icon == "bed" %}🛏️{% elif stat.icon == "occupied" %}🛌{% elif stat.icon == "clients" %}👥{% else %}🗓️{% endif %}</span><span class="stat-body"><span>{{ stat.label }}</span><strong>{{ stat.value }}</strong></span>{% if stat.extra %}<span class="percent">{{ stat.extra }}</span>{% endif %}</button>{% endfor %}
+   </section>
+   <section class="middle-grid">
+    <article class="panel chart-panel"><div class="panel-title"><div><h2>📊 &nbsp; Évolution du taux d’occupation</h2><p>Indicateur hebdomadaire de démonstration</p></div><select id="periodFilter" class="pill" aria-label="Période du graphique"><option value="week">Cette semaine⌄</option><option value="month">Ce mois</option><option value="year">Cette année</option></select></div><div class="chart-key"><strong id="occupancyValue">64 %</strong><span>taux indicatif</span></div><div class="chart-box"><canvas id="occupancyChart" aria-label="Graphique d'occupation fictif" role="img"></canvas></div></article>
+    <article class="panel rooms-panel"><div class="panel-title"><div><h2>🛏️ &nbsp; État des chambres</h2><p>Répartition illustrative</p></div></div><div class="room-flex"><div class="donut"><div><strong>50</strong><small>Chambres</small></div></div><div class="legend"><p><i class="g"></i><span>Occupées</span><b>32 (64 %)</b></p><p><i class="b"></i><span>Disponibles</span><b>14 (28 %)</b></p><p><i class="o"></i><span>Maintenance</span><b>4 (8 %)</b></p></div></div></article>
+   </section>
+   <section class="bottom-grid">
+    <article class="panel activity-panel"><div class="panel-title"><div><h2>📋 &nbsp; Activité récente</h2><p>Dernières opérations · données fictives</p></div><button class="text-button" id="viewAllBtn">Voir tout →</button></div><div class="table-wrap"><table id="activities"><thead><tr><th>#</th><th>Client</th><th>Chambre</th><th>Type</th><th>Date</th><th>Statut</th></tr></thead><tbody>{% for activity in activities %}<tr><td>{{ activity.number }}</td><td>{{ activity.client }}</td><td>{{ activity.room }}</td><td>{{ activity.kind }}</td><td>{{ activity.date }}</td><td><span class="status {{ activity.status_class }}">{{ activity.status }}</span></td></tr>{% endfor %}</tbody></table><p id="noResults" class="no-results" hidden>Aucune activité ne correspond à cette recherche.</p></div></article>
+    <article class="panel alerts-panel"><div class="panel-title"><div><h2>🔔 &nbsp; Alertes</h2><p>Éléments à vérifier</p></div><span class="alert-count">3</span></div>{% for alert in alerts %}<button type="button" class="alert-row {{ alert.tone }}" data-alert="{{ alert.text }}"><span>{{ alert.icon }}</span><b>{{ alert.text }}</b><span class="chevron">›</span></button>{% endfor %}</article>
+   </section>
+   <footer><span>© SGHotel · Projet S1</span><span>Prototype local — données fictives</span></footer>
+  </section>
+ </main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Fermer">×</button><h2 id="modalTitle">Détail</h2><p id="modalText"></p><button class="modal-ok" id="modalOk">Compris</button></section></div>
+<script src="{% static 'dashboard/js/dashboard.js' %}"></script>
+</body></html>
