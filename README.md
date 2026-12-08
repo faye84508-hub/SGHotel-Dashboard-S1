@@ -1,26 +1,30 @@
 # SGHotel Dashboard S1
 
-Prototype indépendant réalisé avec Django pour présenter un tableau de bord hôtelier dans le cadre du périmètre S1.
+Prototype indépendant de tableau de bord hôtelier développé avec Django. Il sert de support de démonstration pour présenter une interface de suivi et une organisation d'indicateurs.
 
-## Objectif
+> **Attention :** ce projet est une démonstration. Il n'est pas connecté au système d'information de SGHotel et les chiffres affichés sont fictifs.
 
-Définir la structure et la navigation de l'interface, concevoir un tableau de bord démontrable et préparer son scénario de présentation.
+## Objectifs
+
+- Structurer une interface de tableau de bord.
+- Présenter des indicateurs de suivi sous forme synthétique.
+- Illustrer l'utilisation de Django, de templates HTML et de CSS.
 
 ## Technologies
 
-- Python
-- Django
-- HTML
-- CSS
+- Python · Django
+- HTML · CSS
 
-## Structure du projet
+## Structure
 
-- `config/` : configuration Django
-- `dashboard/` : application du tableau de bord
-- `dashboard/templates/dashboard/index.html` : interface HTML
-- `dashboard/static/dashboard/css/style.css` : styles de l'interface
-- `docs/DEMONSTRATION_S1.md` : scénario et checklist de démonstration
-- `docs/COMPTE_RENDU_REUNION.md` : modèle de compte rendu
+| Chemin | Description |
+|---|---|
+| `config/` | Configuration du projet Django |
+| `dashboard/` | Application du tableau de bord |
+| `dashboard/templates/dashboard/index.html` | Interface principale |
+| `dashboard/static/dashboard/css/style.css` | Styles |
+| `docs/DEMONSTRATION_S1.md` | Scénario et checklist de démonstration |
+| `docs/COMPTE_RENDU_REUNION.md` | Modèle de compte rendu |
 
 ## Installation sous Windows
 
@@ -31,19 +35,33 @@ py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python manage.py check
+python manage.py migrate
 python manage.py runserver
 ```
 
-Ouvrir ensuite : http://127.0.0.1:8000/dashboard/
+Ouvrir ensuite `http://127.0.0.1:8000/dashboard/`.
 
-## Limites connues
+## Installation sous Linux/macOS
 
-- Les chiffres et opérations affichés sont fictifs.
-- Le prototype n'est pas connecté au site SGHotel ni à sa base de données.
-- Il ne doit pas être présenté comme un outil exploité en conditions réelles.
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python manage.py check
+python manage.py migrate
+python manage.py runserver
+```
 
-Ne publiez aucune donnée réelle, aucun mot de passe et aucun secret de configuration.
+## Configuration et sécurité
+
+La clé secrète, le mode DEBUG et les hôtes autorisés doivent être configurés par variables d'environnement. Ne pas publier de fichier `.env`, de base de données locale ou de données personnelles.
+
+## Limites
+
+- Les données et indicateurs sont fictifs.
+- Le prototype n'est pas relié à une base de données réelle de SGHotel.
+- Il ne doit pas être utilisé pour piloter une activité hôtelière réelle sans conception, intégration, tests et validation supplémentaires.
 
 ## Auteur
 
-Thérèse Dibor Faye
+**Thérèse Dibor Faye** · [GitHub](https://github.com/faye84508-hub)
